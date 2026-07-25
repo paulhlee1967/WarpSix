@@ -41,7 +41,10 @@ RECV
 
 * Get ready to create the file to receive
 
+ SEI ;disable interrupts to prevent
+ ;clock clobbering by SSC IRQ
  JSR GETTIME ;get current date/time
+ CLI ;re-enable interrupts
 
  LDA DATE ;set parms for CREATE
  STA CDATE
